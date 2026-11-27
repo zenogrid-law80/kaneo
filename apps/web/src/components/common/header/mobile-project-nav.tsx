@@ -24,6 +24,7 @@ import { cn } from "@/lib/cn";
 type MobileProjectNavProps = {
   workspaceId: string;
   projectId: string;
+  bugTabLabel: string;
   activeView:
     | "backlog"
     | "board"
@@ -49,6 +50,7 @@ export default function MobileProjectNav({
   workspaceId,
   projectId,
   activeView,
+  bugTabLabel,
   onSelectBoard,
   onSelectBacklog,
   onSelectCalendar,
@@ -96,7 +98,7 @@ export default function MobileProjectNav({
                 )}
               >
                 <Bug className="size-3.5" />
-                {t("tasks:bugs.title")}
+                {bugTabLabel}
               </button>
               <button
                 type="button"

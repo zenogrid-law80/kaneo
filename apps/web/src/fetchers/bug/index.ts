@@ -26,11 +26,11 @@ export async function getBugs(
   projectId: string,
   status: BugStatus | undefined,
   page: number,
-  filters: BugFilters = {},
+  { limit = 50, ...filters }: BugFilters & { limit?: number } = {},
 ) {
   const response = await api.$get({
     param: { projectId },
-    query: { ...filters, status, page: String(page), limit: "50" },
+    query: { ...filters, status, page: String(page), limit: String(limit) },
   });
   if (!response.ok) throw new HttpError(response.status, await response.text());
   return response.json();

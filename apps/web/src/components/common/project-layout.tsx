@@ -26,6 +26,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { shortcuts } from "@/constants/shortcuts";
+import { useNewBugCount } from "@/hooks/queries/bug/use-bugs";
 import useGetProject from "@/hooks/queries/project/use-get-project";
 import { useProjectWebSocket } from "@/hooks/use-project-websocket";
 import { useWorkspacePermission } from "@/hooks/use-workspace-permission";
@@ -61,6 +62,10 @@ export default function ProjectLayout({
   const navigate = useNavigate();
   const location = useLocation();
   const { data: project } = useGetProject({ id: projectId, workspaceId });
+  const { data: newBugCount = 0 } = useNewBugCount(projectId);
+  const bugTitle = t("tasks:bugs.title");
+  const bugTabLabel =
+    newBugCount > 0 ? `${bugTitle}(${newBugCount})` : bugTitle;
   const { canManageWorkspace } = useWorkspacePermission();
   const [isCreateProjectModalOpen, setIsCreateProjectModalOpen] =
     useState(false);
@@ -216,6 +221,7 @@ export default function ProjectLayout({
                 workspaceId={workspaceId}
                 projectId={projectId}
                 activeView={resolvedView}
+                bugTabLabel={bugTabLabel}
                 onSelectBacklog={handleNavigateToBacklog}
                 onSelectBoard={handleNavigateToBoard}
                 onSelectCalendar={handleNavigateToCalendar}
@@ -327,7 +333,7 @@ export default function ProjectLayout({
               )}
             >
               <Bug className="size-3.5" />
-              {t("tasks:bugs.title")}
+              {bugTabLabel}
             </Button>
             {canManageWorkspace() && (
               <Button

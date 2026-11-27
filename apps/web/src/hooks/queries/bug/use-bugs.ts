@@ -25,6 +25,19 @@ export function useBugs(
     refetchInterval,
   });
 }
+
+export function useNewBugCount(projectId: string) {
+  return useQuery({
+    queryKey: ["bugs", projectId, "new-count"],
+    queryFn: async () => {
+      const { pagination } = await getBugs(projectId, "new", 1, { limit: 1 });
+      return pagination.total;
+    },
+    enabled: !!projectId,
+    refetchInterval,
+  });
+}
+
 export function useBug(projectId: string, id: string) {
   return useQuery({
     queryKey: ["bugs", projectId, "detail", id],
